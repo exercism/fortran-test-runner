@@ -67,6 +67,23 @@ if [ $ret -ne 0 ]; then
 else
     # build successful, now run test
     EXERCISM_FORTRAN_JSON=1 "./${slug}"
+
+    # Concept exercises, whose tests call set_task, get version 3 results.
+    # Students cannot see their tests, so give each test the code that ran:
+    # its assert_equal statement, found in the test file by its description.
+    # A description that is not found, or that more than one statement has,
+    # keeps the test_code that TesterMain wrote.
+    if [ "$(jq -r '.version' "${build_results_file}" 2>/dev/null)" = "3" ]; then
+        awk -f "${root_dir}/bin/test-code.awk" "${build_dir}/${file}_test.f90" > test-code.tsv
+        jq --rawfile codes test-code.tsv '
+            ($codes | split("\n") | map(select(length > 0) | split("\t")
+                | {key: .[0], value: (.[1:] | join("\t"))})
+                | group_by(.key) | map(select(length == 1) | .[0])
+                | from_entries) as $code
+            | .tests |= map(if $code[.name] then .test_code = $code[.name] else . end)
+        ' "${build_results_file}" > results-with-code.json &&
+        mv results-with-code.json "${build_results_file}"
+    fi
 fi
 
 cp "${build_results_file}"  "${results_file}"

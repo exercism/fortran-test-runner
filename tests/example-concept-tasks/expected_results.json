@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "name": "the \"expected\" bake time! in minutes",
+      "test_code": "call assert_equal(40, expected_bake_time)",
+      "status": "pass",
+      "task_id": 1
+    },
+    {
+      "name": "one layer",
+      "test_code": "call assert_equal(2, preparation_time(1))",
+      "status": "pass",
+      "task_id": 2
+    },
+    {
+      "name": "four layers",
+      "test_code": "call assert_equal(8, preparation_time(4))",
+      "status": "pass",
+      "task_id": 2
+    },
+    {
+      "name": "after 10 minutes",
+      "test_code": "call assert_equal(30, remaining_time(10))",
+      "status": "fail",
+      "message": "Expected < 30 > but got < 10 >",
+      "task_id": 3
+    },
+    {
+      "name": "at the start",
+      "test_code": "at the start",
+      "status": "fail",
+      "message": "Expected < 40 > but got < 0 >",
+      "task_id": 3
+    },
+    {
+      "name": "at the start",
+      "test_code": "at the start",
+      "status": "fail",
+      "message": "Expected < 40 > but got < 0 >",
+      "task_id": 3
+    }
+  ],
+  "version": 3,
+  "status": "fail",
+  "message": "Test summary: 3 of 6 tests failed"
+}

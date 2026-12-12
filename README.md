@@ -29,6 +29,9 @@ In both cases you can show more informations, like Docker output, by using the f
 On the Fortran track students use CMake to build the exercises.
 The test runner calls gfortran directly, with the same options as the track's `CMakeLists.txt`, and links each solution with the testlib compiled at image build.
 
+The tests of a concept exercise call `set_task` from the testlib, which gives each result a `task_id` and makes `results.json` version 3.
+For those results, `bin/test-code.awk` finds each test's `assert_equal` statement in the test file by its description, and the runner puts it in the test's `test_code`, since students cannot see the tests of a concept exercise.
+
 [test-runner-interface]: https://exercism.org/docs/building/tooling/test-runners/interface
 [test-runner-docker]: https://exercism.org/docs/building/tooling/test-runners/docker
 [cmake]: https://cmake.org/
