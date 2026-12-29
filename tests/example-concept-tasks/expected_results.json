@@ -40,7 +40,7 @@
       "task_id": 3
     }
   ],
-  "version": 3,
+  "features": {"tests": ["results_per_test", "task_ids"]},
   "status": "fail",
   "message": "Test summary: 3 of 6 tests failed"
 }

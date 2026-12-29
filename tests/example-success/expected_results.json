@@ -138,6 +138,6 @@
        "status"   : "pass"
      }
    ],
-   "version": 2,
+   "features": {"tests": ["results_per_test", "task_ids"]},
    "status" : "pass"
  }

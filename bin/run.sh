@@ -32,6 +32,9 @@ results_file="${output_dir}/results.json"
 build_results_file="${build_dir}/results.json"
 file=$(echo "${slug}" | tr '-' '_')
 
+# The features this test runner supports, written to every results.json.
+features='{"tests": ["results_per_test", "task_ids"]}'
+
 # The same compiler options as the track's CMakeLists.txt sets for a Debug
 # build with GFortran.
 fortran_flags="-g -std=f2008 -W -Wall -Wextra -pedantic -fbacktrace"
@@ -63,7 +66,7 @@ if [ $ret -ne 0 ]; then
     # remove line numbers because they are diffrent in Docker build vs local build
     # also remove quotation marks (’‘ vs '') because they may be different on docker vs local linux
     message=$(cat "${compilation_errors_file_name}" | sed 's/[0-9]*//g' | sed -e 's/["'\''’‘]//g' | tr \\n \; | sed 's/;/\n/g')
-    jq -n --arg m "${message}" '{version: 2, status: "error", tests: [], message: $m}' > "${build_results_file}"
+    jq -n --arg m "${message}" --argjson f "${features}" '{features: $f, status: "error", tests: [], message: $m}' > "${build_results_file}"
 else
     # build successful, now run test
     EXERCISM_FORTRAN_JSON=1 "./${slug}"
@@ -84,6 +87,9 @@ else
         ' "${build_results_file}" > results-with-code.json &&
         mv results-with-code.json "${build_results_file}"
     fi
+
+    # The testlib writes a version, which the features key replaces.
+    sed -i -E "s/^( *)\"version\": [0-9]+,\$/\1\"features\": ${features},/" "${build_results_file}"
 fi
 
 cp "${build_results_file}"  "${results_file}"

@@ -24,6 +24,22 @@ If you want to run specific tests:
 
 In both cases you can show more informations, like Docker output, by using the flag `-v` or `--verbose`.
 
+# Features
+
+Every `results.json` has a `features` key, which lists the features supported by this test runner.
+It takes the place of the `version` key.
+
+```json
+"features": {
+  "tests": ["results_per_test", "task_ids"]
+}
+```
+
+| Feature | Meaning |
+|---|---|
+| `tests.results_per_test` | `results.json` has a result for each test. |
+| `tests.task_ids` | Each test in `results.json` can have a `task_id`. |
+
 # How it works
 
 On the Fortran track students use CMake to build the exercises.

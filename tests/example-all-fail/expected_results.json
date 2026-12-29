@@ -146,7 +146,7 @@
        "message"  : "Expected < Whatever. > but got < Whatever. THIS IS A FAILING TEST >"
      }
    ],
-   "version": 2,
+   "features": {"tests": ["results_per_test", "task_ids"]},
    "status" : "fail",
    "message": "Test summary: 8 of 23 tests failed"
  }

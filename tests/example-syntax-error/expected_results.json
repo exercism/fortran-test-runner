@@ -1,5 +1,10 @@
 {
-  "version": 2,
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "status": "error",
   "tests": [],
   "message": "/tmp/example-syntax-error/example_syntax_error.f:::\n\n    |   function hey(statement_THIS_IS_A_SYNTAX_ERROR)\n      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nError: Symbol statement_this_is_a_syntax_error at () has no IMPLICIT type\n/tmp/example-syntax-error/example_syntax_error.f:::\n\n    |     character(len=*), intent(in) :: statement\n      |                                     ~~~~~~~~\nError: Symbol at () is not a DUMMY variable"
